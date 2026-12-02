@@ -1,0 +1,56 @@
+# Project plan
+
+## Problem
+
+Students applying to internships and jobs often split postings, application answers, and progress notes across browser tabs and spreadsheets. This project will provide one workflow for deciding which opportunities fit, preparing accurate answers, and remembering the next action.
+
+## Initial scope
+
+- Saved postings: create, edit, search, and remove opportunities.
+- Preferences: role keywords, location, and work arrangement, with explicit explanations and unknown values distinguished from mismatches.
+- Profile: user-provided skills and experience for answer preparation.
+- Answer review: editable drafts, approval per answer, and approval invalidation after edits.
+- Tracking: saved, preparing, applied, interviewing, offer, rejected, and withdrawn stages; notes and follow-up dates.
+- Persistence: browser storage with JSON export and validated import for backups.
+- Demonstration: fictional sample records and a usable empty state.
+
+No employer submission will happen automatically. The initial app will help the user prepare answers and open the original application page. Any later submission automation must require explicit review and approval.
+
+## Implementation milestones
+
+Each milestone should produce a real change that is checked and committed when ready. Split milestones further when separate changes warrant it; do not manufacture commits or backdate history.
+
+1. Record the problem, scope, and assignment requirements (this planning commit).
+2. Build the web app shell and saved-posting workflow with persistence.
+3. Add preferences and explainable matching.
+4. Add profile-based draft preparation and individual answer review.
+5. Add application progress, follow-up views, and backup import/export.
+6. Check core workflows, fix issues, and improve accessibility and mobile layout.
+7. Publish the app and documentation, add screenshots and examples, and verify submission links.
+
+## Decisions to resolve during implementation
+
+- Choose the web stack and confirm a deployment approach. A browser-only version can use GitHub Pages.
+- Choose between local template-based drafts and an AI service. A service would require secure server-side credentials and a hosting plan; never put secret API keys in client code or the repository.
+- Confirm which preferences and application questions are most useful for the user.
+
+## Full-credit checklist
+
+Due: Wednesday, December 9, 2026. Late deadline: Thursday, December 10, 2026.
+
+- [ ] Build a useful, non-trivial working web app.
+- [ ] Verify the source repository is public.
+- [ ] Push an organic history of actual development commits.
+- [ ] Publish a reachable GitHub Pages documentation page explaining the problem and solution.
+- [ ] Document how to use the tool with examples and screenshots of the graphical interface.
+- [ ] Include working repository and application links on the documentation page.
+- [ ] Deploy the app and keep it available until final grades are submitted.
+- [ ] If login is introduced, supply working grader credentials in the submission.
+- [ ] Create submission.txt with option, repo, page, and app fields containing verified URLs.
+- [ ] Verify the public repository, Pages page, app, and submission formatting before submission.
+
+No item is considered complete solely because a file or URL has been planned.
+
+## Validation plan
+
+Exercise saving and editing postings, persistence after reload, preference match explanations, draft review and approval invalidation, stage changes, and backup restoration. Check invalid inputs, empty data, keyboard navigation, and narrow layouts. Validate deployed pages independently of local development.
