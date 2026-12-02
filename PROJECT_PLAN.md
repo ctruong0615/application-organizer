@@ -38,11 +38,11 @@ Each milestone should produce a real change that is checked and committed when r
 
 Due: Wednesday, December 9, 2026. Late deadline: Thursday, December 10, 2026.
 
-- [ ] Build a useful, non-trivial working web app.
-- [ ] Verify the source repository is public.
+- [x] Build a useful, non-trivial working web app.
+- [x] Verify the source repository is public.
 - [ ] Push an organic history of actual development commits.
 - [ ] Publish a reachable GitHub Pages documentation page explaining the problem and solution.
-- [ ] Document how to use the tool with examples and screenshots of the graphical interface.
+- [x] Document how to use the tool with examples and screenshots of the graphical interface.
 - [ ] Include working repository and application links on the documentation page.
 - [ ] Deploy the app and keep it available until final grades are submitted.
 - [ ] If login is introduced, supply working grader credentials in the submission.
@@ -50,6 +50,12 @@ Due: Wednesday, December 9, 2026. Late deadline: Thursday, December 10, 2026.
 - [ ] Verify the public repository, Pages page, app, and submission formatting before submission.
 
 No item is considered complete solely because a file or URL has been planned.
+
+## Implementation status (December 2, 2026)
+
+The initial app is implemented as buildless HTML/CSS/JavaScript in docs/. Features include saved posting CRUD, browser persistence, search and stage filters, profile and preference checks, local template drafts, custom questions, per-answer approval, follow-ups, and validated JSON backups. Eight automated tests pass. Browser checks covered demo loading, profile and preference saving, posting edits, answer preparation, blocked placeholder approval, approval invalidation after editing, application stage persistence after reload, follow-up views, and desktop/mobile layouts.
+
+Documentation and real screenshots are in docs/guide.html and docs/screenshots/. submission.txt contains the intended GitHub Pages URLs; do not submit until the deployment and links have been verified. GitHub Pages still needs to be enabled from master /docs.
 
 ## Validation plan
 

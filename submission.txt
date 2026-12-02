@@ -1,0 +1,4 @@
+option: web
+repo: https://github.com/ctruong0615/application-organizer
+page: https://ctruong0615.github.io/application-organizer/guide.html
+app: https://ctruong0615.github.io/application-organizer/
