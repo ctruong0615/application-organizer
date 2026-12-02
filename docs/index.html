@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Save opportunities, review application answers, and keep your job search moving.">
+  <title>Application Organizer</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="./"><span class="brand-icon">ao</span><span>Application<br>Organizer</span></a>
+    <p class="nav-label">YOUR WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-view="opportunities">Opportunities <span id="nav-count">0</span></button>
+      <button class="nav-item" data-view="followups">Follow-ups</button>
+      <button class="nav-item" data-view="profile">Profile & preferences</button>
+    </nav>
+    <div class="sidebar-bottom"><p><span class="storage-dot"></span> Saved on this browser</p><small>Your search, your space. Export a backup to keep a copy.</small><a href="guide.html">How to use this app</a></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>YOUR NEXT CHAPTER</span><div><button class="quiet" id="demo">Try demo</button><button class="quiet" id="export">Export backup</button><label class="quiet import-label">Import backup<input type="file" id="import" accept="application/json,.json"></label></div></header>
+    <main id="main" tabindex="-1"></main>
+    <footer>Built for a more intentional job search. <a href="https://github.com/ctruong0615/application-organizer">View source</a></footer>
+  </div>
+  <dialog id="job-dialog" aria-labelledby="job-heading">
+    <form id="job-form">
+      <div class="dialog-heading"><div><p class="eyebrow">BUILD YOUR PIPELINE</p><h2 id="job-heading">Save an opportunity</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close">×</button></div>
+      <input name="id" type="hidden">
+      <div class="form-grid"><label>Company<input name="company" required maxlength="120" placeholder="e.g. Northstar"></label><label>Role<input name="role" required maxlength="180" placeholder="e.g. Data Science Intern"></label></div>
+      <label>Posting URL<input name="url" type="url" placeholder="https://…"></label>
+      <div class="form-grid"><label>Location<input name="location" maxlength="180" placeholder="e.g. San Diego, CA"></label><label>Work arrangement<select name="arrangement"><option value="">Not specified</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select></label></div>
+      <div class="form-grid"><label>Application deadline<input name="deadline" type="date"></label><label>Follow-up date<input name="followup" type="date"></label></div>
+      <label>Job description<textarea name="description" rows="5" maxlength="30000" placeholder="Paste the description here. Use it to check fit and prepare answers."></textarea></label>
+      <label>Notes<textarea name="notes" rows="2" maxlength="10000" placeholder="Contacts, requirements, or things to remember"></textarea></label>
+      <p class="muted">Posting details are entered manually. Nothing is sent to an employer.</p>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancel-dialog">Cancel</button><button class="primary" type="submit">Save opportunity</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
