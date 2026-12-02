@@ -4,7 +4,7 @@ A browser-based workspace for students managing internship and job applications.
 
 ## Project status
 
-The first working version is implemented in `docs/`. GitHub Pages deployment is pending. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the assignment checklist.
+The first working version is live on GitHub Pages. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the assignment checklist.
 
 ## Planned workflow
 
@@ -51,7 +51,7 @@ In repository **Settings → Pages**, choose **Deploy from a branch**, select **
 ## Links
 
 - [Source repository](https://github.com/ctruong0615/application-organizer)
-- App after Pages is enabled: https://ctruong0615.github.io/application-organizer/
-- Guide after Pages is enabled: https://ctruong0615.github.io/application-organizer/guide.html
+- [Live app](https://ctruong0615.github.io/application-organizer/)
+- [Usage guide with examples and screenshots](https://ctruong0615.github.io/application-organizer/guide.html)
 
 See [PROJECT_PLAN.md](PROJECT_PLAN.md) for milestones and the assignment checklist.

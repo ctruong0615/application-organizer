@@ -40,14 +40,15 @@ Due: Wednesday, December 9, 2026. Late deadline: Thursday, December 10, 2026.
 
 - [x] Build a useful, non-trivial working web app.
 - [x] Verify the source repository is public.
-- [ ] Push an organic history of actual development commits.
-- [ ] Publish a reachable GitHub Pages documentation page explaining the problem and solution.
+- [x] Push an organic history of actual development commits.
+- [x] Publish a reachable GitHub Pages documentation page explaining the problem and solution.
 - [x] Document how to use the tool with examples and screenshots of the graphical interface.
-- [ ] Include working repository and application links on the documentation page.
-- [ ] Deploy the app and keep it available until final grades are submitted.
-- [ ] If login is introduced, supply working grader credentials in the submission.
-- [ ] Create submission.txt with option, repo, page, and app fields containing verified URLs.
-- [ ] Verify the public repository, Pages page, app, and submission formatting before submission.
+- [x] Include working repository and application links on the documentation page.
+- [x] Deploy the app.
+- [ ] Keep the public repository and Pages deployment available until final grades are submitted.
+- [x] No login is required; grader credentials are unnecessary.
+- [x] Create submission.txt with option, repo, page, and app fields containing verified URLs.
+- [x] Verify the public repository, Pages page, app, and submission formatting. Recheck before the actual submission.
 
 No item is considered complete solely because a file or URL has been planned.
 
@@ -55,7 +56,7 @@ No item is considered complete solely because a file or URL has been planned.
 
 The initial app is implemented as buildless HTML/CSS/JavaScript in docs/. Features include saved posting CRUD, browser persistence, search and stage filters, profile and preference checks, local template drafts, custom questions, per-answer approval, follow-ups, and validated JSON backups. Eight automated tests pass. Browser checks covered demo loading, profile and preference saving, posting edits, answer preparation, blocked placeholder approval, approval invalidation after editing, application stage persistence after reload, follow-up views, and desktop/mobile layouts.
 
-Documentation and real screenshots are in docs/guide.html and docs/screenshots/. submission.txt contains the intended GitHub Pages URLs; do not submit until the deployment and links have been verified. GitHub Pages still needs to be enabled from master /docs.
+Documentation and real screenshots are in docs/guide.html and docs/screenshots/. GitHub Pages is enabled from master /docs. The app, guide, JavaScript, stylesheet, and both screenshots returned HTTP 200 on December 2, 2026. The public app was also opened in a browser and its demo and follow-up view were exercised. The guide rendered its examples, screenshots, source link, and application link. GitHub Actions application checks and Pages deployment both succeeded. submission.txt contains the verified URLs. Keep the repository public and Pages enabled through final grading; the instructor still determines the manual grade.
 
 ## Validation plan
 
