@@ -1,4 +1,4 @@
-import { STAGES, emptyState, safeUrl, escapeHtml as e, dateLabel, today } from './core.js';
+import { STAGES, emptyState, safeUrl, escapeHtml as e, dateLabel, today, matchJob } from './core.js';
 const KEY = 'application-organizer-v1';
 let state = emptyState();
 let view = 'opportunities', selected = null, query = '', filter = 'All stages';
@@ -68,10 +68,19 @@ function renderDetail() {
   renderMatch(job);renderAnswers(job);
 }
 // Added in the next feature milestone.
-function decorateMatches() {}
-function renderMatch() { document.querySelector('#match-panel').innerHTML='<p class="eyebrow">YOUR PERSONAL SHORTLIST</p><h2>Find your fit</h2><p class="muted">Preference checks will help explain how this role fits your search.</p>'; }
+function decorateMatches() {
+  document.querySelectorAll('[data-fit]').forEach(element=>{const match=matchJob(state.jobs.find(j=>j.id===element.dataset.fit),state.preferences);element.textContent=match.total?`${match.matched}/${match.total} fit`:'Set preferences';});
+}
+function renderMatch(job) {
+  const match=matchJob(job,state.preferences);
+  document.querySelector('#match-panel').innerHTML=`<p class="eyebrow">YOUR PERSONAL SHORTLIST</p><h2>How this role fits</h2>${match.total?`<div class="match-score">${match.matched}<small> / ${match.total} preferences matched</small></div><p class="muted">Keyword checks help you screen roles. This is not a hiring or qualification prediction.</p>${match.checks.map(c=>`<div class="match-item"><strong>${e(c.label)} <span class="badge">${{match:'Matches',mismatch:'Does not match',unknown:'Unknown'}[c.status]}</span></strong><small>${e(c.reason)}</small></div>`).join('')}`:'<p class="muted">Add your preferred roles, locations, and work arrangement to see an explained comparison.</p>'}<button class="secondary" id="edit-preferences">Edit preferences</button>`;
+  document.querySelector('#edit-preferences').onclick=()=>{selected=null;view='profile';render();};
+}
 function renderAnswers() { document.querySelector('#answer-panel').innerHTML='<h2>Prepare with intention</h2><p class="muted">Answer preparation and review are coming in the next milestone.</p>'; }
-function renderProfile() { main.innerHTML=heading('Put your experience to work.', 'Your profile and search preferences will live here.'); }
+function renderProfile() {
+  main.innerHTML=heading('Put your experience to work.', 'A few details to make your search more intentional.')+`<form id="profile-form" class="profile-grid"><section class="panel"><h2>Your experience</h2><p class="muted">Use accurate details you would be comfortable sharing in an application.</p><label>Name<input name="name" maxlength="150" value="${e(state.profile.name)}" placeholder="Your preferred name"></label><label>Skills<textarea name="skills" rows="3" maxlength="5000" placeholder="Python, SQL, data visualization…">${e(state.profile.skills)}</textarea></label><label>Experience and projects<textarea name="experience" rows="6" maxlength="15000" placeholder="Describe projects, your contribution, and any results. Specific examples make better answers.">${e(state.profile.experience)}</textarea></label><label>What interests you?<textarea name="interests" rows="3" maxlength="5000" placeholder="The problems and work you want to explore">${e(state.profile.interests)}</textarea></label></section><section class="panel"><h2>Search preferences</h2><p class="muted">Use comma-separated keywords. Any keyword in a category can match; categories are checked separately.</p><label>Role keywords<input name="roles" maxlength="1000" value="${e(state.preferences.roles)}" placeholder="Data science, analytics, machine learning"></label><label>Location keywords<input name="locations" maxlength="1000" value="${e(state.preferences.locations)}" placeholder="San Diego, Los Angeles, Remote"></label><label>Work arrangement<select name="arrangement"><option value="">Any arrangement</option>${['Remote','Hybrid','On-site'].map(s=>`<option ${s===state.preferences.arrangement?'selected':''}>${s}</option>`).join('')}</select></label><p class="notice">Your profile stays in this browser. Export a backup before switching browsers or clearing site data.</p><button class="primary" type="submit">Save profile & preferences</button></section></form>`;
+  document.querySelector('#profile-form').onsubmit=event=>{event.preventDefault();const data=Object.fromEntries(new FormData(event.target));for(const key of Object.keys(state.profile))state.profile[key]=data[key].trim();for(const key of Object.keys(state.preferences))state.preferences[key]=data[key].trim();save();toast('Profile and preferences saved.');};
+}
 function loadDemo() {
   const date = new Date(); date.setDate(date.getDate()+5); const deadline = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
   const demo = [
