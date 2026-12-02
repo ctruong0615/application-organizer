@@ -34,9 +34,9 @@ With Node.js 22 or later installed, run `node scripts/serve.mjs` from this proje
 
 Search by company, role, or location and filter by stage. Edit opportunities to update notes or posting details.
 
-![Dashboard with fictional opportunities](docs/screenshots/opportunities.jpg)
+![Dashboard with fictional opportunities](docs/screenshots/opportunities-sharp.jpg)
 
-![Application workspace and preference explanations](docs/screenshots/review.jpg)
+![Application workspace and preference explanations](docs/screenshots/review-sharp.jpg)
 
 ### Data and checks
 
